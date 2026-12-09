@@ -189,6 +189,7 @@ Run the `claude mcp remove` line once per profile. With the plugin, also run `/p
 - Browsers keep running. Only the servers stop when idle.
 - The first time a client connects after install, each profile's server starts once so the gateway can save its handshake.
 - Sites that block headless Chrome will block these browsers too.
+- With the plugin, the first session after a reboot starts the gateway while Claude Code is connecting. Its first connection can fail and then recover on retry. A logon task avoids this.
 
 ## License
 

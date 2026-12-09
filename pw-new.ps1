@@ -25,10 +25,11 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 if (-not $MapPath) {
-    $MapPath = Join-Path $PSScriptRoot 'profiles.json'
-    $example = Join-Path $PSScriptRoot 'profiles.example.json'
-    if (-not (Test-Path -LiteralPath $MapPath) -and (Test-Path -LiteralPath $example)) {
-        Copy-Item -LiteralPath $example -Destination $MapPath
+    $stageHome = if ($env:STAGEDOOR_HOME) { $env:STAGEDOOR_HOME } else { Join-Path $HOME '.stagedoor' }
+    $MapPath = Join-Path $stageHome 'profiles.json'
+    if (-not (Test-Path -LiteralPath $MapPath)) {
+        New-Item -ItemType Directory -Force -Path $stageHome | Out-Null
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'profiles.example.json') -Destination $MapPath
         Write-Host "Created $MapPath from profiles.example.json."
     }
 }

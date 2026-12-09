@@ -36,7 +36,7 @@ const sessions = new Map();   // gateway session id -> session
 const cfg = { leaseIdleMs: 180_000, serverIdleMs: 30 * 60_000, root: '', cli: '', pkg: '' };
 let cache = {};               // { [pkg]: { init: { [protocolVersion]: result }, lists: { [method]: result } } }
 let lastInit = null;          // initialize params last seen from a real client
-const DEFAULT_INIT = { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'pw-gateway', version: '1' } };
+const DEFAULT_INIT = { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'stagedoor', version: '1' } };
 const CACHEABLE = new Set(['tools/list', 'prompts/list', 'resources/list', 'resources/templates/list']);
 const JSON_HEADERS = { 'content-type': 'application/json', accept: 'application/json, text/event-stream' };
 
@@ -444,7 +444,7 @@ function sync() {
   const intOff = Number(map.mcpInternalOffset ?? 200);
   cfg.leaseIdleMs = Number(map.leaseIdleSeconds ?? 180) * 1000;
   cfg.serverIdleMs = Number(map.serverIdleMinutes ?? 30) * 60_000;
-  const root = path.resolve(String(map.profilesRoot || '~/.pw-gateway').replace(/^~/, os.homedir()));
+  const root = path.resolve(String(map.profilesRoot || '~/.stagedoor').replace(/^~/, os.homedir()));
   const pkg = String(map.mcpPackage || '@playwright/mcp');
   if (root !== cfg.root || pkg !== cfg.pkg) {
     cfg.root = root; cfg.pkg = pkg;

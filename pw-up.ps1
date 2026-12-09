@@ -12,6 +12,9 @@
   -Register points the user-scope Claude Code registration of each named profile at the gateway.
   -SignIn reopens one profile as a visible window for a manual sign-in; -Restart puts it back.
   -Stop closes the named browsers; with "all" it also stops the gateway and its servers.
+  -Quiet prints nothing.
+
+  Settings are read from ~/.stagedoor/profiles.json (or $env:STAGEDOOR_HOME, or -MapPath).
 
   This script only ever touches chrome.exe processes whose --user-data-dir is exactly one of
   the mapped profile folders. The everyday Chrome is never touched.
@@ -35,17 +38,21 @@ param(
     [switch]$Status,
     [switch]$Register,
     [switch]$Stop,
+    [switch]$Quiet,
     [string]$MapPath
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+# -Quiet prints nothing, so a session-start hook adds no text to the session.
+if ($Quiet) { function Write-Host { }; $WarningPreference = 'SilentlyContinue' }
 
 if (-not $MapPath) {
-    $MapPath = Join-Path $PSScriptRoot 'profiles.json'
-    $example = Join-Path $PSScriptRoot 'profiles.example.json'
-    if (-not (Test-Path -LiteralPath $MapPath) -and (Test-Path -LiteralPath $example)) {
-        Copy-Item -LiteralPath $example -Destination $MapPath
+    $stageHome = if ($env:STAGEDOOR_HOME) { $env:STAGEDOOR_HOME } else { Join-Path $HOME '.stagedoor' }
+    $MapPath = Join-Path $stageHome 'profiles.json'
+    if (-not (Test-Path -LiteralPath $MapPath)) {
+        New-Item -ItemType Directory -Force -Path $stageHome | Out-Null
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'profiles.example.json') -Destination $MapPath
         Write-Host "Created $MapPath from profiles.example.json."
     }
 }

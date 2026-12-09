@@ -56,16 +56,33 @@ Tested with Claude Code, Node 24 and `@playwright/mcp` 0.0.83.
 
 ## Install
 
+### As a Claude Code plugin
+
+In Claude Code:
+
+```
+/plugin install stagedoor --marketplace sysangel/stagedoor
+```
+
+The plugin starts your browsers and the gateway when a session opens. It also adds two skills:
+
+- `stagedoor:manage` adds, starts, stops and re-signs profiles. Ask Claude to "add a stagedoor browser profile called work".
+- `stagedoor:browse` teaches agents the sharing rules: open your own tab, close it when done, and wait when a profile is busy.
+
+### From a clone
+
 ```powershell
 git clone https://github.com/sysangel/stagedoor.git
 cd stagedoor
 ```
 
-The first command you run creates `profiles.json` from `profiles.example.json`. If Chrome is installed somewhere unusual, fix the `chrome` path in that file.
+Then run the scripts yourself, as shown below.
+
+Both ways keep their settings in `~/.stagedoor/profiles.json`, created on first run. If Chrome is installed somewhere unusual, fix the `chrome` path in that file.
 
 ## Add a browser profile
 
-Use one profile per signed-in identity: one for work, one for a client, one for a vendor portal.
+Use one profile per signed-in identity: one for work, one for a client, one for a vendor portal. With the plugin, ask Claude to add one. From a clone:
 
 ```powershell
 pwsh ./pw-new.ps1 work -Purpose "Work admin portals" -Url https://portal.example.com
@@ -96,10 +113,12 @@ For a site that needs no sign-in, add `-NoSignIn`. The profile starts headless a
 
 ## Start at logon
 
+The plugin starts everything when a Claude Code session opens. For a clone, or to have the browsers up before your first session, add a logon task:
+
 ```powershell
 $action  = New-ScheduledTaskAction -Execute 'pwsh.exe' -Argument "-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$PWD\pw-up.ps1`" all"
 $trigger = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
-Register-ScheduledTask -TaskName 'pw-gateway' -Action $action -Trigger $trigger
+Register-ScheduledTask -TaskName 'stagedoor' -Action $action -Trigger $trigger
 ```
 
 Run it from the repo folder. It needs no admin rights.
@@ -124,12 +143,12 @@ curl http://127.0.0.1:9431/status
 
 ## Settings
 
-All in `profiles.json`.
+All in `~/.stagedoor/profiles.json`. Set `STAGEDOOR_HOME` to keep it somewhere else.
 
 | Setting | Default | Meaning |
 |---|---|---|
 | `chrome` | Program Files path | Path to `chrome.exe` |
-| `profilesRoot` | `~/.pw-gateway` | Where profile data, logs and the Playwright install live |
+| `profilesRoot` | `~/.stagedoor` | Where profile data, logs and the Playwright install live |
 | `mcpPackage` | `@playwright/mcp@0.0.83` | The Playwright MCP version to run. Pin a version. |
 | `basePort` | 9331 | Debugging port of the first profile |
 | `mcpPortOffset` | 100 | Gateway port is the browser port plus this |
@@ -156,10 +175,10 @@ Two test clients share the profile. The second is refused until the first closes
 ```powershell
 pwsh ./pw-up.ps1 all -Stop
 claude mcp remove playwright_work -s user
-Unregister-ScheduledTask -TaskName 'pw-gateway' -Confirm:$false
+Unregister-ScheduledTask -TaskName 'stagedoor' -Confirm:$false
 ```
 
-Run the `claude mcp remove` line once per profile. Deleting `~/.pw-gateway` removes the profiles and their sign-ins.
+Run the `claude mcp remove` line once per profile. With the plugin, also run `/plugin uninstall stagedoor`. Deleting `~/.stagedoor` removes the profiles and their sign-ins.
 
 ## Limits
 

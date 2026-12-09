@@ -1,0 +1,10 @@
+{
+  "name": "stagedoor",
+  "version": "0.1.0",
+  "description": "One shared set of Playwright MCP browsers for every Claude Code session: on-demand servers, a busy check, and far less memory. Windows only.",
+  "author": { "name": "sysangel", "url": "https://github.com/sysangel" },
+  "homepage": "https://github.com/sysangel/stagedoor",
+  "repository": "https://github.com/sysangel/stagedoor",
+  "license": "MIT",
+  "keywords": ["playwright", "mcp", "browser", "memory", "windows"]
+}

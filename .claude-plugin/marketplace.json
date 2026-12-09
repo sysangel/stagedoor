@@ -1,0 +1,15 @@
+{
+  "name": "stagedoor",
+  "description": "stagedoor: shared Playwright MCP browsers for Claude Code.",
+  "owner": {
+    "name": "sysangel",
+    "url": "https://github.com/sysangel"
+  },
+  "plugins": [
+    {
+      "name": "stagedoor",
+      "source": "./",
+      "description": "One shared set of Playwright MCP browsers for every Claude Code session: on-demand servers, a busy check, and far less memory. Windows only."
+    }
+  ]
+}

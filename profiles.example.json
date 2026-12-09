@@ -1,6 +1,6 @@
 {
   "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-  "profilesRoot": "~/.pw-gateway",
+  "profilesRoot": "~/.stagedoor",
   "mcpPackage": "@playwright/mcp@0.0.83",
   "basePort": 9331,
   "mcpPortOffset": 100,

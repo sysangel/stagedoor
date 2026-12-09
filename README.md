@@ -1,4 +1,4 @@
-# playwright-mcp-gateway
+# stagedoor
 
 One shared set of Playwright browsers for every Claude Code session on your machine.
 
@@ -57,8 +57,8 @@ Tested with Claude Code, Node 24 and `@playwright/mcp` 0.0.83.
 ## Install
 
 ```powershell
-git clone https://github.com/sysangel/playwright-mcp-gateway.git
-cd playwright-mcp-gateway
+git clone https://github.com/sysangel/stagedoor.git
+cd stagedoor
 ```
 
 The first command you run creates `profiles.json` from `profiles.example.json`. If Chrome is installed somewhere unusual, fix the `chrome` path in that file.
